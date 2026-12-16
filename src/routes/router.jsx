@@ -14,7 +14,10 @@ import { ProfilePage } from '../pages/ProfilePage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ErrorPage } from '../pages/ErrorPage';
 
-export const router = createBrowserRouter([
+const routerBase = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '') || '/';
+
+export const router = createBrowserRouter(
+  [
   {
     path: '/',
     element: <RootLayout />,
@@ -84,4 +87,6 @@ export const router = createBrowserRouter([
     path: '*',
     element: <NotFoundPage />,
   },
-]);
+  ],
+  { basename: routerBase }
+);
