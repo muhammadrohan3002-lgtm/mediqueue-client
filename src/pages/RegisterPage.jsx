@@ -219,7 +219,7 @@ export function RegisterPage() {
 
             <GoogleAuthButton
               mode="register"
-              redirectTo="/"
+              redirectTo="/login"
               disabled={submitting}
               onErrorMessage={setFormError}
             />

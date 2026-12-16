@@ -62,8 +62,21 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
-  const loginWithGoogle = useCallback(async (credential) => {
-    const { data } = await apiClient.post('/auth/google', { credential });
+  const registerWithGoogle = useCallback(async (tokenPayload) => {
+    const body =
+      typeof tokenPayload === 'string'
+        ? { credential: tokenPayload, mode: 'register' }
+        : { ...tokenPayload, mode: 'register' };
+    const { data } = await apiClient.post('/auth/google', body);
+    return data;
+  }, []);
+
+  const loginWithGoogle = useCallback(async (tokenPayload) => {
+    const body =
+      typeof tokenPayload === 'string'
+        ? { credential: tokenPayload, mode: 'login' }
+        : { ...tokenPayload, mode: 'login' };
+    const { data } = await apiClient.post('/auth/google', body);
     if (data?.token) {
       localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
     }
@@ -96,6 +109,7 @@ export function AuthProvider({ children }) {
         user,
         loading,
         registerUser,
+        registerWithGoogle,
         loginUser,
         loginWithGoogle,
         updateUserProfile,
