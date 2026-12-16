@@ -1,6 +1,6 @@
 # MediQueue – Tutor Booking System
 
-**Live Website URL:** [https://mediqueue-rose.vercel.app](https://mediqueue-rose.vercel.app)
+**Live Website URL:** [https://mediqueue-client-lime.vercel.app](https://mediqueue-client-lime.vercel.app)
 
 MediQueue is a full-stack tutor booking single-page application where students discover verified tutors, check real-time slot limits and session start dates, and book learning sessions with automatically generated digital session tokens.
 
